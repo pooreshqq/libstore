@@ -1,13 +1,19 @@
 package kg.aktan.libstore.model.state;
 
 public interface State {
-    //Ожидает рассмотрения
-    public State switchPending();
+    //Ожидает поступления
+    public State switchAwaitingStock();
 
-    //Одобрена
-    public State switchApproved();
+    //Выполнена
+    public State witchReadyForPickup()();
 
-    //Отклонена
+    //Отменена
     public State switchDenied();
+
+    //Готова к выдаче
+    public State switchReadyForPickup();
+
+    //Заявка создана
+    public State witchReadyForPickup();
 
 }
