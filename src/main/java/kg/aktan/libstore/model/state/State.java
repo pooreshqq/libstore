@@ -5,7 +5,7 @@ public interface State {
     public State switchAwaitingStock();
 
     //Выполнена
-    public State witchReadyForPickup()();
+    public State witchReadyForPickup();
 
     //Отменена
     public State switchDenied();
@@ -14,6 +14,6 @@ public interface State {
     public State switchReadyForPickup();
 
     //Заявка создана
-    public State witchReadyForPickup();
+    public State switchCreated();
 
 }
