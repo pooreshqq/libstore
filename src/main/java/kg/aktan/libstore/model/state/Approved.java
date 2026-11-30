@@ -26,6 +26,11 @@ public class Approved implements State {
     }
 
     @Override
+    public State switchApproved() throws IllegalStateException{
+        throw new IllegalStateException("Статус заявки и так \"Одобрена\"");
+    }
+
+    @Override
     public State switchReadyForPickup() throws IllegalStateException{
         throw new IllegalStateException();
     }
