@@ -5,10 +5,13 @@ public interface State {
     public State switchAwaitingStock();
 
     //Выполнена
-    public State witchReadyForPickup();
+    public State switchCompleted();
 
     //Отменена
     public State switchDenied();
+
+    //Одобрена
+    public State switchApproved();
 
     //Готова к выдаче
     public State switchReadyForPickup();
