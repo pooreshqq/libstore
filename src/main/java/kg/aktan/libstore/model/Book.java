@@ -11,8 +11,8 @@ import lombok.Setter;
 @AllArgsConstructor
 public class Book {
     private int id;
-    //private String isbm; - что такое исбн?
     private String title;
+    //надо добавить описание
     private String author;
     private String publisher;
     private int publishingYear;

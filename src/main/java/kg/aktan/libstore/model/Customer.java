@@ -12,6 +12,7 @@ import lombok.Setter;
 public class Customer {
     private int id;
     private String fullName;
+    //может быть null
     private String phoneNumber;
     private String email;
     private double discount;

@@ -10,20 +10,19 @@ import lombok.Setter;
 @Setter
 @Getter
 public class Employee {
-    //айди пользователя
+    //айди сотрудника
     private int id;
 
-    //ФИО пользователя
+    //ФИО сотрудника
     private String fullName;
 
     //Должность
     private String position;
 
-    //Логин пользователя
+    //Логин сотрудника
     private String login;
 
 
 
-    //Функция входа в систему
-    private boolean authorize;
+
 }

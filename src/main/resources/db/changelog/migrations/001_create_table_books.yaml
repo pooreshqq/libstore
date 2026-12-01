@@ -1,0 +1,43 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: Aktan Dzhumabekov
+      changes:
+        - createTable:
+            tableName: BOOKS
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: title
+                  type: nvarchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: author
+                  type: nvarchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: publisher
+                  type: nvarchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: publishingYear
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price
+                  type: decimal(10, 2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: quantity
+                  type: int

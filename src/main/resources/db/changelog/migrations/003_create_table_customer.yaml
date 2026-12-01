@@ -1,0 +1,32 @@
+databaseChangeLog:
+  - changeSet:
+      id: 3
+      author: Aktan Dzhumabekov
+      changes:
+        - createTable:
+            tableName: CUSTOMER
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: fullName
+                  type: nvarchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: phoneNumber
+                  type: nvarchar(20)
+                  constraints:
+                    unique: true
+              - column:
+                  name: email
+                  type: nvarchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+
