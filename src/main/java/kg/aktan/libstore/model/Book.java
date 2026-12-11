@@ -14,28 +14,26 @@ import lombok.Setter;
 //завершенная версия для мвп
 public class Book {
     //айди книги
-    private int id;
+    private Integer id;
 
     //название книги
     private String title;
 
-   //автор книги
-    private String author;
-
     //описание книги
     private String description;
+
+   //автор книги
+    private String author;
 
     //издательство
     private String publisher;
 
     //дата издания
-    private int publishingYear;
+    private Integer publishingYear;
 
     //цена
-    private double price;
+    private Double price;
 
-    //Количество
-    private int quantity;
 }
 
 
