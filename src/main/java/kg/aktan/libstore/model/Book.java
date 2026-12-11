@@ -9,15 +9,31 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+
+//книга
+//завершенная версия для мвп
 public class Book {
-    private int id;
-    //private String isbm; - что такое исбн?
+    //айди книги
+    private Integer id;
+
+    //название книги
     private String title;
+
+    //описание книги
+    private String description;
+
+   //автор книги
     private String author;
+
+    //издательство
     private String publisher;
-    private int publishingYear;
-    private double price;
-    private int quantity;
+
+    //дата издания
+    private Integer publishingYear;
+
+    //цена
+    private Double price;
+
 }
 
 

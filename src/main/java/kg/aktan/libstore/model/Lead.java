@@ -1,22 +1,26 @@
 package kg.aktan.libstore.model;
 
+import kg.aktan.libstore.model.lead_state.LeadState;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
-@Getter
-@Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Getter
+@Setter
 public class Lead {
     //айди заявки
-    private int id;
-    //дата заявки
-    private LocalDate date;
-    //статус заявки
-    //нужны статусы заявок, шаблон проектирования применим
+    private Integer id;
 
+    private Integer customerId;
+
+    private String leadText;
+
+    private LocalDateTime createdAt;
+
+    private LeadState leadState;
 }

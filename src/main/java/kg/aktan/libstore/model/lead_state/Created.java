@@ -1,36 +1,36 @@
-package kg.aktan.libstore.model.state;
+package kg.aktan.libstore.model.lead_state;
 
 //готово
-public class Created implements State{
+public class Created implements LeadState {
     @Override
-    public State switchAwaitingStock() {
+    public LeadState switchAwaitingStock() {
         //тут явно должна быть проверка того, есть ли книга в наличии или нет
         return new AwaitingStock();
     }
 
     @Override
-    public State switchCompleted() throws IllegalStateException{
+    public LeadState switchCompleted() throws IllegalStateException{
         throw new IllegalStateException("Нельзя поменять статус заявки с \"Создана\" на \"Завершена\"");
     }
 
     @Override
-    public State switchDenied() {
+    public LeadState switchDenied() {
         return new Denied();
     }
 
     @Override
-    public State switchApproved() {
+    public LeadState switchApproved() {
         throw new IllegalStateException("Нельзя поменять статус заявки с \"Создана\" на \"Одобрена\"");
     }
 
     @Override
-    public State switchReadyForPickup() {
+    public LeadState switchReadyForPickup() {
         //тут явно должна быть проверка того, есть ли книга в наличии или нет
         return new ReadyForPickup();
     }
 
     @Override
-    public State switchCreated() throws IllegalStateException{
+    public LeadState switchCreated() throws IllegalStateException{
         throw new IllegalStateException("Статус у заявки и так \"Создана\"");
     }
 }

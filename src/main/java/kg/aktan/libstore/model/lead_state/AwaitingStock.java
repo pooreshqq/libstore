@@ -1,4 +1,4 @@
-package kg.aktan.libstore.model.state;
+package kg.aktan.libstore.model.lead_state;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,35 +9,35 @@ import lombok.Setter;
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
-public class AwaitingStock implements State {
+public class AwaitingStock implements LeadState {
     @Override
-    public State switchAwaitingStock() throws IllegalStateException {
+    public LeadState switchAwaitingStock() throws IllegalStateException {
         throw new IllegalStateException("Статус заявки и так \"Ожидает поступления\"");
 
     }
 
     @Override
-    public State switchCompleted() throws IllegalStateException {
+    public LeadState switchCompleted() throws IllegalStateException {
         throw new IllegalStateException("Нельзя поменять статус заявки с \"Ожидает поступления\" на \"Завершена\"");
     }
 
     @Override
-    public State switchDenied() {
+    public LeadState switchDenied() {
         return new Denied();
     }
 
     @Override
-    public State switchApproved() {
+    public LeadState switchApproved() {
         return new Approved();
     }
 
     @Override
-    public State switchReadyForPickup() {
+    public LeadState switchReadyForPickup() {
         return new ReadyForPickup();
     }
 
     @Override
-    public State switchCreated() throws IllegalStateException{
+    public LeadState switchCreated() throws IllegalStateException{
         throw new IllegalStateException("Нельзя поменять статус заявки с \"Ожидает поступления\" на \"Создана\"");
     }
 }

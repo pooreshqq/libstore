@@ -1,4 +1,4 @@
-package kg.aktan.libstore.model.state;
+package kg.aktan.libstore.model.lead_state;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,34 +9,34 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Approved implements State {
+public class Approved implements LeadState {
     @Override
-    public State switchAwaitingStock() throws IllegalStateException{
+    public LeadState switchAwaitingStock() throws IllegalStateException{
         throw new IllegalStateException();
     }
 
     @Override
-    public State switchCompleted() {
+    public LeadState switchCompleted() {
         return new Completed();
     }
 
     @Override
-    public State switchDenied() {
+    public LeadState switchDenied() {
         return new Denied();
     }
 
     @Override
-    public State switchApproved() throws IllegalStateException{
+    public LeadState switchApproved() throws IllegalStateException{
         throw new IllegalStateException("Статус заявки и так \"Одобрена\"");
     }
 
     @Override
-    public State switchReadyForPickup() throws IllegalStateException{
+    public LeadState switchReadyForPickup() throws IllegalStateException{
         throw new IllegalStateException();
     }
 
     @Override
-    public State switchCreated() throws IllegalStateException{
+    public LeadState switchCreated() throws IllegalStateException{
         throw new IllegalStateException();
     }
 }

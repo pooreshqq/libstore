@@ -1,4 +1,4 @@
-package kg.aktan.libstore.model.state;
+package kg.aktan.libstore.model.lead_state;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,35 +9,35 @@ import lombok.Setter;
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Completed implements State {
+public class Completed implements LeadState {
     @Override
-    public State switchAwaitingStock() throws IllegalStateException{
+    public LeadState switchAwaitingStock() throws IllegalStateException{
         throw new IllegalStateException("Нельзя поменять статус заявки с \"Завершена\" на \"Ожидает поступления");
     }
 
     @Override
-    public State switchCompleted() throws IllegalStateException{
+    public LeadState switchCompleted() throws IllegalStateException{
         throw new IllegalStateException("Статус у заявки и так \"Завершена\"");
     }
 
     @Override
-    public State switchDenied() throws IllegalStateException {
+    public LeadState switchDenied() throws IllegalStateException {
         throw new IllegalStateException("Нельзя поменять статус заявки с \"Завершена\" на \"Отклонена\"");
     }
 
     @Override
-    public State switchApproved() throws IllegalStateException {
+    public LeadState switchApproved() throws IllegalStateException {
         throw new IllegalStateException("Нельзя поменять статус заявки с \"Завершена\" на \"Одобрена\"");
     }
 
 
     @Override
-    public State switchReadyForPickup() throws IllegalStateException{
+    public LeadState switchReadyForPickup() throws IllegalStateException{
         throw new IllegalStateException("Нельзя поменять статус заявки с \"Завершена\" на \"Готова к выдаче\"");
     }
 
     @Override
-    public State switchCreated() throws IllegalStateException{
+    public LeadState switchCreated() throws IllegalStateException{
         throw new IllegalStateException("Нельзя поменять статус заявки с \"Завершена\" на \"Создана\"");
     }
 }

@@ -5,18 +5,18 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDate;
-
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Supply {
-    private int id;
-    private LocalDate date;
-    private String supplier;
-    private int InvoiceNumber;
+public class User {
+    private Integer id;
 
-    //Методы
-    //- принять
+    private String fullName;
+
+    private String login;
+
+    private String password;
+
+    private String email;
 }

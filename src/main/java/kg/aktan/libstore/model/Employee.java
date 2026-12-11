@@ -1,29 +1,15 @@
 package kg.aktan.libstore.model;
 
+import kg.aktan.libstore.model.enums.EmployeePosition;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+@NoArgsConstructor
 @AllArgsConstructor
-@RequiredArgsConstructor
-@Setter
 @Getter
-public class Employee {
-    //айди пользователя
-    private int id;
-
-    //ФИО пользователя
-    private String fullName;
-
-    //Должность
-    private String position;
-
-    //Логин пользователя
-    private String login;
-
-
-
-    //Функция входа в систему
-    private boolean authorize;
+@Setter
+public class Employee extends User{
+    private EmployeePosition position;
 }
