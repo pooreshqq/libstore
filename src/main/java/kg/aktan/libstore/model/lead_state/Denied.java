@@ -1,34 +1,34 @@
-package kg.aktan.libstore.model.state;
+package kg.aktan.libstore.model.lead_state;
 
 //готово
-public class Denied implements State{
+public class Denied implements LeadState {
     @Override
-    public State switchAwaitingStock() throws IllegalStateException{
+    public LeadState switchAwaitingStock() throws IllegalStateException{
         throw new IllegalStateException("Нельзя поменять статус заявки с \"Отклонена\" на \"Ожидает поставки\"");
     }
 
     @Override
-    public State switchCompleted() throws IllegalStateException{
+    public LeadState switchCompleted() throws IllegalStateException{
         throw new IllegalStateException("Нельзя поменять статус заявки с \"Отклонена\" на \"Завершена\"");
     }
 
     @Override
-    public State switchDenied() throws IllegalStateException{
+    public LeadState switchDenied() throws IllegalStateException{
         throw new IllegalStateException("Статус заявки и так \"Отклонена\"");
     }
 
     @Override
-    public State switchApproved() {
+    public LeadState switchApproved() {
         throw new IllegalStateException("Нельзя поменять статус заявки с \"Отклонена\" на \"Одобрена\"");
     }
 
     @Override
-    public State switchReadyForPickup() throws IllegalStateException{
+    public LeadState switchReadyForPickup() throws IllegalStateException{
         throw new IllegalStateException("Нельзя поменять статус заявки с \"Отклонена\" на \"Готова к выдаче\"");
     }
 
     @Override
-    public State switchCreated() throws IllegalStateException{
+    public LeadState switchCreated() throws IllegalStateException{
         throw new IllegalStateException("Нельзя поменять статус заявки с \"Отклонена\" на \"Создана\"");
     }
 }
