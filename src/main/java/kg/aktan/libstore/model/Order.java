@@ -1,5 +1,6 @@
 package kg.aktan.libstore.model;
 
+import kg.aktan.libstore.model.order_state.OrderState;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
