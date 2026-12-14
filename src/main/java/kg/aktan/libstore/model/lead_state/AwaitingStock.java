@@ -1,34 +1,27 @@
 package kg.aktan.libstore.model.lead_state;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-@Setter
-@Getter
-@AllArgsConstructor
-@NoArgsConstructor
 public class AwaitingStock implements LeadState {
     @Override
-    public LeadState switchAwaitingStock() throws IllegalStateException {
-        throw new IllegalStateException("Статус заявки и так \"Ожидает поступления\"");
+    public LeadState switchCreated() throws IllegalStateException{
+        throw new IllegalStateException("Нельзя сменить статус с \"Ожидает поставки\" на \"Создана\"");
+    }
+
+    @Override
+    public LeadState switchApproved() throws IllegalStateException{
+        throw new IllegalStateException("Нельзя сменить статус с \"Ожидает поставки\" на \"Одобрена, ждет оплату\"");
 
     }
 
     @Override
-    public LeadState switchCompleted() throws IllegalStateException {
-        throw new IllegalStateException("Нельзя поменять статус заявки с \"Ожидает поступления\" на \"Завершена\"");
+    public LeadState switchPrepaid() throws IllegalStateException{
+        throw new IllegalStateException("Нельзя сменить статус с \"Ожидает поставки\" на \"Предоплата внесена\"");
+
     }
 
     @Override
-    public LeadState switchDenied() {
-        return new Denied();
-    }
+    public LeadState switchAwaitingStock() throws IllegalStateException{
+        throw new IllegalStateException("Статус заявки и так \"Ожидает поставки\"");
 
-    @Override
-    public LeadState switchApproved() {
-        return new Approved();
     }
 
     @Override
@@ -37,7 +30,18 @@ public class AwaitingStock implements LeadState {
     }
 
     @Override
-    public LeadState switchCreated() throws IllegalStateException{
-        throw new IllegalStateException("Нельзя поменять статус заявки с \"Ожидает поступления\" на \"Создана\"");
+    public LeadState switchCompleted() throws IllegalStateException{
+        throw new IllegalStateException("Нельзя сменить статус с \"Ожидает поставки\" на \"Выдана\"");
+
+    }
+
+    @Override
+    public LeadState switchDenied() {
+        return new Denied();
+    }
+
+    @Override
+    public LeadState switchCancelled() {
+        return new Cancelled();
     }
 }

@@ -1,36 +1,50 @@
 package kg.aktan.libstore.model.lead_state;
 
-//готово
-public class Created implements LeadState {
+public class Created implements LeadState{
     @Override
-    public LeadState switchAwaitingStock() {
-        //тут явно должна быть проверка того, есть ли книга в наличии или нет
-        return new AwaitingStock();
-    }
-
-    @Override
-    public LeadState switchCompleted() throws IllegalStateException{
-        throw new IllegalStateException("Нельзя поменять статус заявки с \"Создана\" на \"Завершена\"");
-    }
-
-    @Override
-    public LeadState switchDenied() {
-        return new Denied();
+    public LeadState switchCreated() throws IllegalStateException{
+        throw new IllegalStateException("Статус заявки и так \"Создана\"");
     }
 
     @Override
     public LeadState switchApproved() {
-        throw new IllegalStateException("Нельзя поменять статус заявки с \"Создана\" на \"Одобрена\"");
+        return new Approved();
     }
 
     @Override
-    public LeadState switchReadyForPickup() {
-        //тут явно должна быть проверка того, есть ли книга в наличии или нет
-        return new ReadyForPickup();
+    public LeadState switchPrepaid() throws IllegalStateException {
+        throw new IllegalStateException("Нельзя сменить статус с \"Создана\" на \"Предоплата внесена\"");
+
     }
 
     @Override
-    public LeadState switchCreated() throws IllegalStateException{
-        throw new IllegalStateException("Статус у заявки и так \"Создана\"");
+    public LeadState switchAwaitingStock() throws IllegalStateException {
+        throw new IllegalStateException("Нельзя сменить статус с \"Создана\" на \"Ожидает поставки\"");
+
+    }
+
+    @Override
+    public LeadState switchReadyForPickup() throws IllegalStateException {
+        throw new IllegalStateException("Нельзя сменить статус с \"Создана\" на \"Готова к выдаче\"");
+
+    }
+
+    @Override
+    public LeadState switchCompleted() throws IllegalStateException {
+        throw new IllegalStateException("Нельзя сменить статус с \"Создана\" на \"Выдана\"");
+
+    }
+
+    @Override
+    public LeadState switchDenied(){
+        return new Denied();
+    }
+
+    @Override
+    public LeadState switchCancelled() {
+        return new Cancelled();
     }
 }
+
+
+
