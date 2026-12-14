@@ -3,8 +3,6 @@ package kg.aktan.libstore.model.order_state;
 import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 
-@RequiredArgsConstructor
-@NoArgsConstructor
 public class Created implements OrderState {
     @Override
     public OrderState switchCreated() throws IllegalStateException{

@@ -28,12 +28,12 @@ public class Cancelled implements LeadState{
 
     @Override
     public LeadState switchCompleted() throws IllegalStateException {
-        throw new IllegalStateException("Статус заявки и так \"Отменена клиентом\"");
+        throw new IllegalStateException("Нельзя сменить статус заявки с \"Отменена клиентом\" на \"Отклонена магазином\"");
     }
 
     @Override
     public LeadState switchDenied() throws IllegalStateException {
-        throw new IllegalStateException("Нельзя сменить статус заявки с \"Отменена клиентом\" на \"Отклонена магазином\"");
+        throw new IllegalStateException("Статус заявки и так \"Отменена клиентом\"");
     }
 
     @Override
