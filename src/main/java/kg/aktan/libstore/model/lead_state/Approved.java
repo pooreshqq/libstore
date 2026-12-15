@@ -2,6 +2,11 @@ package kg.aktan.libstore.model.lead_state;
 
 public class Approved implements LeadState{
     @Override
+    public String getCode() {
+        return "APPROVED";
+    }
+
+    @Override
     public LeadState switchCreated() throws IllegalStateException{
         throw new IllegalStateException("Нельзя сменить статус заявки с \"Одобрена, ждет оплату\" на \"Создана\"");
     }

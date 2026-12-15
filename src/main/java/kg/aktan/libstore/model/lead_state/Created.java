@@ -2,6 +2,11 @@ package kg.aktan.libstore.model.lead_state;
 
 public class Created implements LeadState{
     @Override
+    public String getCode() {
+        return "CREATED";
+    }
+
+    @Override
     public LeadState switchCreated() throws IllegalStateException{
         throw new IllegalStateException("Статус заявки и так \"Создана\"");
     }

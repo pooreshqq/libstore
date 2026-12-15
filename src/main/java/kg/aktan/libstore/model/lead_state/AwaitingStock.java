@@ -2,6 +2,11 @@ package kg.aktan.libstore.model.lead_state;
 
 public class AwaitingStock implements LeadState {
     @Override
+    public String getCode() {
+        return "AWAITING_STOCK";
+    }
+
+    @Override
     public LeadState switchCreated() throws IllegalStateException{
         throw new IllegalStateException("Нельзя сменить статус с \"Ожидает поставки\" на \"Создана\"");
     }

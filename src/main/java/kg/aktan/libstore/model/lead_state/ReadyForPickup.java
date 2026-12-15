@@ -2,6 +2,11 @@ package kg.aktan.libstore.model.lead_state;
 
 public class ReadyForPickup implements LeadState{
     @Override
+    public String getCode() {
+        return "READY_FOR_PICKUP";
+    }
+
+    @Override
     public LeadState switchCreated() throws IllegalStateException{
         throw new IllegalStateException("Нельзя сменить статус заявки с \"Готова к выдаче\" на \"Создана\"");
     }

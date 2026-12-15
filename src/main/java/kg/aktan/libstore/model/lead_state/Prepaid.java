@@ -2,6 +2,11 @@ package kg.aktan.libstore.model.lead_state;
 
 public class Prepaid implements LeadState{
     @Override
+    public String getCode() {
+        return "PREPAID";
+    }
+
+    @Override
     public LeadState switchCreated() throws IllegalStateException {
         throw new IllegalStateException("Нельзя сменить статус с \"Предоплата внесена\" на \"Создана\" ");
     }
@@ -13,7 +18,7 @@ public class Prepaid implements LeadState{
 
     @Override
     public LeadState switchPrepaid() throws IllegalStateException{
-        throw new IllegalStateException("Нельзя сменить статус с \"Предоплата внесена\" на \"Предоплата внесена\" ");
+        throw new IllegalStateException("Статус заявки и так \"Предоплата внесена\" ");
     }
 
     @Override

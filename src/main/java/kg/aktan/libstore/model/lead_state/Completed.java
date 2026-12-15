@@ -2,6 +2,11 @@ package kg.aktan.libstore.model.lead_state;
 
 public class Completed implements LeadState{
     @Override
+    public String getCode() {
+        return "COMPLETED";
+    }
+
+    @Override
     public LeadState switchCreated() throws IllegalStateException{
         throw new IllegalStateException("Нельзя сменить статус заявки с \"Выдана\" на \"Создана\"");
     }
