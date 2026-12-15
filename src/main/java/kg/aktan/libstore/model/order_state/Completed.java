@@ -11,17 +11,17 @@ public class Completed implements OrderState{
 
     @Override
     public OrderState switchCreated() throws IllegalStateException{
-        throw new IllegalStateException("Нельзя поменять статус заявки с \"Завершен\" на \"Создан\"");
+        throw new IllegalStateException("Нельзя поменять статус заказа с \"Завершен\" на \"Создан\"");
     }
 
     @Override
     public OrderState switchPaid() throws IllegalStateException{
-        throw new IllegalStateException("Нельзя поменять статус заявки с \"Завершен\" на \"Оплачен\"");
+        throw new IllegalStateException("Нельзя поменять статус заказа с \"Завершен\" на \"Оплачен\"");
     }
 
     @Override
     public OrderState switchReadyForPickup() throws IllegalStateException{
-        throw new IllegalStateException("Нельзя поменять статус заявки с \"Завершен\" на \"Готов к выдаче\"");
+        throw new IllegalStateException("Нельзя поменять статус заказа с \"Завершен\" на \"Готов к выдаче\"");
     }
 
     @Override
@@ -31,6 +31,6 @@ public class Completed implements OrderState{
 
     @Override
     public OrderState switchCancelled() throws IllegalStateException{
-        throw new IllegalStateException("Нельзя поменять статус заявки с \"Завершен\" на \"Отменен\"");
+        throw new IllegalStateException("Нельзя поменять статус заказа с \"Завершен\" на \"Отменен\"");
     }
 }
