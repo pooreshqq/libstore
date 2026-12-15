@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
@@ -18,5 +20,5 @@ public class OrderItem {
 
     private Integer quantity;
 
-    private Double decimal;
+    private BigDecimal amount;
 }
