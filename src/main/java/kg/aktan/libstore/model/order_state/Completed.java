@@ -31,6 +31,6 @@ public class Completed implements OrderState{
 
     @Override
     public OrderState switchCancelled() throws IllegalStateException{
-        throw new IllegalStateException("Нельзя поменять статус заявки с \"Завершен\" на \"Завершен\"");
+        throw new IllegalStateException("Нельзя поменять статус заявки с \"Завершен\" на \"Отменен\"");
     }
 }
