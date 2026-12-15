@@ -5,6 +5,11 @@ import lombok.RequiredArgsConstructor;
 
 public class Completed implements OrderState{
     @Override
+    public String getCode() {
+        return "COMPLETED";
+    }
+
+    @Override
     public OrderState switchCreated() throws IllegalStateException{
         throw new IllegalStateException("Нельзя поменять статус заявки с \"Завершен\" на \"Создан\"");
     }

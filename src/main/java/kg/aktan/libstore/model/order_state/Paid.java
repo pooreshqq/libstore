@@ -5,6 +5,11 @@ import lombok.RequiredArgsConstructor;
 
 public class Paid implements OrderState{
     @Override
+    public String getCode() {
+        return "PAID";
+    }
+
+    @Override
     public OrderState switchCreated() throws IllegalStateException {
         throw new IllegalStateException("Нельзя поменять статус заказа с \"Оплачен\" на \"Создан\" ");
     }

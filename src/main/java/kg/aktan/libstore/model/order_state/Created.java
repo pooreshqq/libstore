@@ -5,6 +5,11 @@ import lombok.RequiredArgsConstructor;
 
 public class Created implements OrderState {
     @Override
+    public String getCode() {
+        return "CREATED";
+    }
+
+    @Override
     public OrderState switchCreated() throws IllegalStateException{
         throw new IllegalStateException("Статус заказа и так \"Создан\"");
     }

@@ -5,6 +5,11 @@ import lombok.RequiredArgsConstructor;
 
 public class ReadyForPickup implements OrderState {
     @Override
+    public String getCode() {
+        return "READY_FOR_PICKUP";
+    }
+
+    @Override
     public OrderState switchCreated() throws IllegalStateException {
         throw new IllegalStateException("Нельзя поменять статус заказа с \"Готов к выдаче\" на \"Создан\"");
     }

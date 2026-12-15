@@ -5,6 +5,11 @@ import lombok.RequiredArgsConstructor;
 
 public class Cancelled implements OrderState{
     @Override
+    public String getCode() {
+        return "CANCELLED";
+    }
+
+    @Override
     public OrderState switchCreated() throws IllegalStateException{
         throw new IllegalStateException("Нельзя поменять статус заявки с \"Отменен\" на \"Создан\"");
     }
